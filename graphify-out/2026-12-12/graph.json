@@ -920,7 +920,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_admin_estoque_page",
-      "community": 53,
+      "community": 62,
       "norm_label": "page.tsx"
     },
     {
@@ -930,7 +930,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_app_admin_estoque_page_stockbar",
-      "community": 53,
+      "community": 62,
       "norm_label": "stockbar()"
     },
     {
@@ -940,7 +940,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_app_admin_estoque_page_adminestoquepage",
-      "community": 53,
+      "community": 62,
       "norm_label": "adminestoquepage()"
     },
     {
@@ -1240,7 +1240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_admin_page",
-      "community": 63,
+      "community": 62,
       "norm_label": "page.tsx"
     },
     {
@@ -1250,7 +1250,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_admin_page_getstats",
-      "community": 63,
+      "community": 62,
       "norm_label": "getstats()"
     },
     {
@@ -1260,7 +1260,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_app_admin_page_statusbadge",
-      "community": 63,
+      "community": 62,
       "norm_label": "statusbadge"
     },
     {
@@ -1270,7 +1270,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_app_admin_page_admindashboard",
-      "community": 63,
+      "community": 62,
       "norm_label": "admindashboard()"
     },
     {
@@ -1337,7 +1337,7 @@
       "label": "AdminPedidosPage()",
       "file_type": "code",
       "source_file": "src/app/admin/pedidos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "_origin": "ast",
       "id": "src_app_admin_pedidos_page_adminpedidospage",
       "community": 16,
@@ -1640,7 +1640,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_addresses_id_route",
-      "community": 6,
+      "community": 13,
       "norm_label": "route.ts"
     },
     {
@@ -1650,7 +1650,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_api_addresses_id_route_patch",
-      "community": 6,
+      "community": 13,
       "norm_label": "patch()"
     },
     {
@@ -1660,7 +1660,7 @@
       "source_location": "L68",
       "_origin": "ast",
       "id": "src_app_api_addresses_id_route_delete",
-      "community": 6,
+      "community": 13,
       "norm_label": "delete()"
     },
     {
@@ -1810,7 +1810,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route",
-      "community": 34,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -1820,7 +1820,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route_requireadmin",
-      "community": 34,
+      "community": 62,
       "norm_label": "requireadmin()"
     },
     {
@@ -1830,7 +1830,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route_get",
-      "community": 34,
+      "community": 62,
       "norm_label": "get()"
     },
     {
@@ -1840,7 +1840,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route_post",
-      "community": 34,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -1850,7 +1850,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route_patch",
-      "community": 34,
+      "community": 62,
       "norm_label": "patch()"
     },
     {
@@ -1860,7 +1860,7 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "src_app_api_admin_hero_slides_route_delete",
-      "community": 34,
+      "community": 62,
       "norm_label": "delete()"
     },
     {
@@ -2610,7 +2610,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_auth_register_route",
-      "community": 15,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2620,7 +2620,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_api_auth_register_route_post",
-      "community": 15,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -2630,7 +2630,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_auth_reset_password_route",
-      "community": 15,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2640,7 +2640,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_api_auth_reset_password_route_post",
-      "community": 15,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -2690,7 +2690,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_checkout_mp_route",
-      "community": 15,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2700,7 +2700,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_app_api_checkout_mp_route_post",
-      "community": 15,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -2730,7 +2730,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_checkout_validate_coupon_route",
-      "community": 15,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2740,7 +2740,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_app_api_checkout_validate_coupon_route_post",
-      "community": 15,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -2750,7 +2750,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_conta_pedidos_id_route",
-      "community": 15,
+      "community": 34,
       "norm_label": "route.ts"
     },
     {
@@ -2760,7 +2760,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_api_conta_pedidos_id_route_get",
-      "community": 15,
+      "community": 34,
       "norm_label": "get()"
     },
     {
@@ -2770,7 +2770,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "src_app_api_conta_pedidos_id_route_patch",
-      "community": 15,
+      "community": 34,
       "norm_label": "patch()"
     },
     {
@@ -2810,7 +2810,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_hero_slides_route",
-      "community": 13,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2820,7 +2820,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_app_api_hero_slides_route_get",
-      "community": 13,
+      "community": 62,
       "norm_label": "get()"
     },
     {
@@ -2890,7 +2890,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_professional_route",
-      "community": 64,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2900,7 +2900,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_app_api_professional_route_post",
-      "community": 64,
+      "community": 62,
       "norm_label": "post()"
     },
     {
@@ -2910,7 +2910,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_app_api_professional_route_rationale_29",
-      "community": 64,
+      "community": 62,
       "norm_label": "todo: enviar email de notificacao para o admin"
     },
     {
@@ -2950,7 +2950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_api_test_db_route",
-      "community": 15,
+      "community": 62,
       "norm_label": "route.ts"
     },
     {
@@ -2960,7 +2960,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_app_api_test_db_route_get",
-      "community": 15,
+      "community": 62,
       "norm_label": "get()"
     },
     {
@@ -3440,7 +3440,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_page",
-      "community": 13,
+      "community": 62,
       "norm_label": "page.tsx"
     },
     {
@@ -3450,7 +3450,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_app_page_s",
-      "community": 13,
+      "community": 62,
       "norm_label": "s"
     },
     {
@@ -3460,7 +3460,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_app_page_homepage",
-      "community": 13,
+      "community": 62,
       "norm_label": "homepage()"
     },
     {
@@ -3594,54 +3594,14 @@
       "norm_label": "page.tsx"
     },
     {
-      "label": "Product",
+      "label": "VendasLegacyRedirect()",
       "file_type": "code",
       "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L6",
+      "source_location": "L4",
       "_origin": "ast",
-      "id": "src_app_vendas_page_product",
+      "id": "src_app_vendas_page_vendaslegacyredirect",
       "community": 22,
-      "norm_label": "product"
-    },
-    {
-      "label": "CartItem",
-      "file_type": "code",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L12",
-      "_origin": "ast",
-      "id": "src_app_vendas_page_cartitem",
-      "community": 22,
-      "norm_label": "cartitem"
-    },
-    {
-      "label": "UserResult",
-      "file_type": "code",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L17",
-      "_origin": "ast",
-      "id": "src_app_vendas_page_userresult",
-      "community": 22,
-      "norm_label": "userresult"
-    },
-    {
-      "label": "PAYMENT_METHODS",
-      "file_type": "code",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L33",
-      "_origin": "ast",
-      "id": "src_app_vendas_page_payment_methods",
-      "community": 22,
-      "norm_label": "payment_methods"
-    },
-    {
-      "label": "VendasPage()",
-      "file_type": "code",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L41",
-      "_origin": "ast",
-      "id": "src_app_vendas_page_vendaspage",
-      "community": 22,
-      "norm_label": "vendaspage()"
+      "norm_label": "vendaslegacyredirect()"
     },
     {
       "label": "ScrollReveal.tsx",
@@ -4330,7 +4290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_shop_herosection",
-      "community": 13,
+      "community": 62,
       "norm_label": "herosection.tsx"
     },
     {
@@ -4340,7 +4300,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_shop_herosection_default_slides",
-      "community": 13,
+      "community": 62,
       "norm_label": "default_slides"
     },
     {
@@ -4350,7 +4310,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_shop_herosection_herosection",
-      "community": 13,
+      "community": 62,
       "norm_label": "herosection()"
     },
     {
@@ -4710,7 +4670,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_hero_slides",
-      "community": 13,
+      "community": 62,
       "norm_label": "hero-slides.ts"
     },
     {
@@ -4720,7 +4680,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_lib_hero_slides_default_hero_slides",
-      "community": 13,
+      "community": 62,
       "norm_label": "default_hero_slides"
     },
     {
@@ -4730,7 +4690,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_lib_hero_slides_isvalidimageurl",
-      "community": 13,
+      "community": 62,
       "norm_label": "isvalidimageurl()"
     },
     {
@@ -4740,7 +4700,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_lib_hero_slides_ensuredefaultheroslides",
-      "community": 13,
+      "community": 62,
       "norm_label": "ensuredefaultheroslides()"
     },
     {
@@ -4750,7 +4710,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_prisma",
-      "community": 15,
+      "community": 62,
       "norm_label": "prisma.ts"
     },
     {
@@ -4760,7 +4720,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_lib_prisma_globalforprisma",
-      "community": 15,
+      "community": 62,
       "norm_label": "globalforprisma"
     },
     {
@@ -4820,7 +4780,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_proxy",
-      "community": 6,
+      "community": 53,
       "norm_label": "proxy.ts"
     },
     {
@@ -4830,7 +4790,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_proxy_proxy",
-      "community": 6,
+      "community": 53,
       "norm_label": "proxy"
     },
     {
@@ -4840,7 +4800,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_proxy_config",
-      "community": 6,
+      "community": 53,
       "norm_label": "config"
     },
     {
@@ -6903,7 +6863,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/app/admin/pedidos/page.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_app_admin_pedidos_page",
       "target": "src_app_admin_pedidos_page_adminpedidospage",
@@ -10616,50 +10576,10 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L12",
+      "source_location": "L4",
       "weight": 1.0,
       "source": "src_app_vendas_page",
-      "target": "src_app_vendas_page_cartitem",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "src_app_vendas_page",
-      "target": "src_app_vendas_page_payment_methods",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "src_app_vendas_page",
-      "target": "src_app_vendas_page_product",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "source": "src_app_vendas_page",
-      "target": "src_app_vendas_page_userresult",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/vendas/page.tsx",
-      "source_location": "L41",
-      "weight": 1.0,
-      "source": "src_app_vendas_page",
-      "target": "src_app_vendas_page_vendaspage",
+      "target": "src_app_vendas_page_vendaslegacyredirect",
       "confidence_score": 1.0
     },
     {
@@ -12663,5 +12583,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "8fc67f3cea2f1dedf4b0d74014c5dec86db8db3d"
+  "built_at_commit": "05b3085e30955d4af0c08e8130cf8ad06363f3fb"
 }

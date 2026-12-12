@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
 import { ShoppingBag, Users, Package, AlertTriangle, TrendingUp, Clock, CheckCircle } from 'lucide-react'
 
+export const dynamic = 'force-dynamic'
+
 async function getStats() {
   const [totalOrders, pendingOrders, paidOrders, totalUsers, pendingPro, totalProducts] = await Promise.all([
     prisma.order.count(),
@@ -97,7 +99,7 @@ export default async function AdminDashboard() {
             return (
               <div key={order.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1.375rem', borderBottom: '1px solid var(--cream)' }}>
                 <div>
-                  <p style={{ fontSize: '0.82', fontWeight: 500, color: 'var(--navy)' }}>{order.user.name}</p>
+                  <p style={{ fontSize: '0.82rem', fontWeight: 500, color: 'var(--navy)' }}>{order.customerName || order.user.name}</p>
                   <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>R$ {order.total.toFixed(2).replace('.', ',')}</p>
                 </div>
                 <span style={{ fontSize: '0.62rem', padding: '0.25rem 0.625rem', borderRadius: '99px', background: s.bg, color: s.color, fontWeight: 600 }}>{s.label}</span>

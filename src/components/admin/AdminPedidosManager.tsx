@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import UpdateOrderStatus from '@/components/admin/UpdateOrderStatus'
 import EditOrderModal, { EditOrderTarget } from '@/components/admin/EditOrderModal'
-import { ShoppingBag, User, Store, Search, Filter, Edit3, Truck, Package, Clock, CheckCircle2, AlertTriangle, Printer } from 'lucide-react'
+import { ShoppingBag, User, Store, Search, Filter, Edit3, Truck, Package, Clock, CheckCircle2, AlertTriangle, Printer, RefreshCw } from 'lucide-react'
 
 const statusConfig: Record<string, { label: string; bg: string; text: string }> = {
   PAGO:                   { label: 'Pago',           bg: '#dbeafe', text: '#1d4ed8' },
@@ -34,10 +35,22 @@ interface AdminPedidosManagerProps {
 }
 
 export default function AdminPedidosManager({ initialOrders }: AdminPedidosManagerProps) {
+  const router = useRouter()
   const [orders, setOrders] = useState<any[]>(initialOrders)
+  const [refreshing, setRefreshing] = useState(false)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [editingOrder, setEditingOrder] = useState<EditOrderTarget | null>(null)
+
+  useEffect(() => {
+    setOrders(initialOrders)
+  }, [initialOrders])
+
+  const handleRefresh = () => {
+    setRefreshing(true)
+    router.refresh()
+    setTimeout(() => setRefreshing(false), 600)
+  }
 
   const handleOrderUpdated = (updated: any) => {
     setOrders(prev => prev.map(o => o.id === updated.id ? { ...o, ...updated } : o))
@@ -83,8 +96,27 @@ export default function AdminPedidosManager({ initialOrders }: AdminPedidosManag
             />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#6b6b6b' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.8rem', color: '#6b6b6b' }}>
             <span>Mostrando <strong>{filteredOrders.length}</strong> de {orders.length} pedidos</span>
+            <button
+              type="button"
+              onClick={handleRefresh}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.4rem 0.85rem',
+                border: '1px solid #e8e2da',
+                borderRadius: '99px',
+                background: '#fff',
+                color: '#0d1b2a',
+                fontSize: '0.75rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              <RefreshCw size={12} style={{ animation: refreshing ? 'spin 0.8s linear infinite' : 'none' }} /> Atualizar
+            </button>
           </div>
         </div>
 

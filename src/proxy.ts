@@ -21,6 +21,7 @@ export const proxy = auth(function (req) {
     if (role === 'VENDEDOR') {
       const allowedForVendedor = [
         '/admin/vendas',
+        '/admin/pedidos/',
         '/api/admin/sales',
         '/api/admin/users-list',
         '/api/admin/products',

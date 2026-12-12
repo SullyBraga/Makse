@@ -21,6 +21,8 @@ export async function GET(req: NextRequest) {
     where.OR = [
       { name: { contains: search } },
       { email: { contains: search } },
+      { phone: { contains: search } },
+      { cpf: { contains: search } },
       { professionalReq: { salonName: { contains: search } } },
       { professionalReq: { phone: { contains: search } } },
       { professionalReq: { cnpj: { contains: search } } },
@@ -39,6 +41,8 @@ export async function GET(req: NextRequest) {
       id: true,
       name: true,
       email: true,
+      phone: true,
+      cpf: true,
       role: true,
       createdAt: true,
       discountTable: {

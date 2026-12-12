@@ -19,10 +19,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!credentials?.email || !credentials?.password) return null
 
         try {
-          const user = await prisma.user.findUnique({
-            where: { email: credentials.email as string },
+          const rawEmail = (credentials.email as string).trim()
+          const normalizedEmail = rawEmail.toLowerCase()
+          let user = await prisma.user.findUnique({
+            where: { email: normalizedEmail },
             include: { discountTable: true },
           })
+          if (!user && rawEmail !== normalizedEmail) {
+            user = await prisma.user.findUnique({
+              where: { email: rawEmail },
+              include: { discountTable: true },
+            })
+          }
           if (!user) return null
 
           const valid = await bcrypt.compare(

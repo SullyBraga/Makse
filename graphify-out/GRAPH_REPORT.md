@@ -1,16 +1,16 @@
 # Graph Report - Makse-main  (2026-12-12)
 
 ## Corpus Check
-- 132 files · ~618,124 words
+- 132 files · ~618,845 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 545 nodes · 685 edges · 63 communities (44 shown, 19 thin omitted)
+- 545 nodes · 686 edges · 62 communities (43 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `05b3085e`
+- Built from commit: `b185cda7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -92,7 +92,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (63 total, 19 thin omitted)
+## Communities (62 total, 19 thin omitted)
 
 ### Community 0 - "useCartStore"
 Cohesion: 0.07

@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { auth } from '@/lib/auth'
 import bcrypt from 'bcryptjs'
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const { name, email, password, phone, type,
+    const { name, email, password, phone, cpf, type,
             // cliente
             street, number, complement, state, zipCode,
             // profissional or both
@@ -15,12 +16,31 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Campos obrigatórios ausentes' }, { status: 400 })
     }
 
-    const existing = await prisma.user.findUnique({ where: { email } })
+    const normalizedEmail = String(email).trim().toLowerCase()
+    const cleanName = String(name).trim()
+    const cleanPhone = phone ? String(phone).trim() : null
+    const cleanCpf = cpf ? String(cpf).trim() : null
+
+    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } })
     if (existing) {
       return NextResponse.json({ error: 'E-mail já cadastrado' }, { status: 409 })
     }
 
     const passwordHash = await bcrypt.hash(password, 12)
+
+    if (type === 'vendedor') {
+      const session = await auth()
+      if (!session || (session.user as any)?.role !== 'ADMIN') {
+        return NextResponse.json({ error: 'Apenas administradores podem criar contas de vendedor.' }, { status: 403 })
+      }
+      const user = await prisma.user.create({
+        data: { name: cleanName, email: normalizedEmail, phone: cleanPhone, passwordHash, role: 'VENDEDOR' },
+      })
+      return NextResponse.json(
+        { id: user.id, name: user.name, email: user.email, type: 'vendedor' },
+        { status: 201 }
+      )
+    }
 
     if (type === 'professional') {
       if (!salonName || !city || !instagram) {
@@ -28,18 +48,18 @@ export async function POST(req: NextRequest) {
       }
 
       const user = await prisma.user.create({
-        data: { name, email, passwordHash, role: 'PENDENTE' },
+        data: { name: cleanName, email: normalizedEmail, phone: cleanPhone, cpf: cnpj ? String(cnpj).trim() : cleanCpf, passwordHash, role: 'PENDENTE' },
       })
 
       await prisma.professionalRequest.create({
         data: {
           userId:      user.id,
-          salonName,
-          city,
-          phone:       phone || '',
-          cnpj:        cnpj || null,
-          salonAddress: salonAddress || null,
-          instagram:   instagram || null,
+          salonName:   String(salonName).trim(),
+          city:        String(city).trim(),
+          phone:       cleanPhone || '',
+          cnpj:        cnpj ? String(cnpj).trim() : null,
+          salonAddress: salonAddress ? String(salonAddress).trim() : null,
+          instagram:   instagram ? String(instagram).trim() : null,
         },
       })
 
@@ -50,7 +70,7 @@ export async function POST(req: NextRequest) {
     } else {
       // Cliente final
       const user = await prisma.user.create({
-        data: { name, email, passwordHash, role: 'CLIENTE_FINAL' },
+        data: { name: cleanName, email: normalizedEmail, phone: cleanPhone, cpf: cleanCpf, passwordHash, role: 'CLIENTE_FINAL' },
       })
 
       // Salvar endereço se fornecido

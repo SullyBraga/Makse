@@ -14,6 +14,8 @@ type UserResult = {
   id: string
   name: string
   email: string
+  phone?: string | null
+  cpf?: string | null
   role: string
   isPastOrderCustomer?: boolean
   rawAddress?: string | null
@@ -180,10 +182,12 @@ export default function VendasPage() {
   const [customerResults, setCustomerResults] = useState<UserResult[]>([])
   const [selectedCustomer, setSelectedCustomer] = useState<UserResult | null>(null)
   const [customerName, setCustomerName] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
   const [customerCpf, setCustomerCpf] = useState('')
   const [customerPhone, setCustomerPhone] = useState('')
   const [customerAddress, setCustomerAddress] = useState('')
   const [isManualCustomer, setIsManualCustomer] = useState(false)
+  const [saveCustomer, setSaveCustomer] = useState(true)
   const [discountNotice, setDiscountNotice] = useState<string | null>(null)
   const [isCustomerDropdownOpen, setIsCustomerDropdownOpen] = useState(false)
   const [loadingCustomers, setLoadingCustomers] = useState(false)
@@ -309,8 +313,8 @@ export default function VendasPage() {
     setCustomerSearch('')
     setIsCustomerDropdownOpen(false)
     setCustomerName(u.name)
-    setCustomerPhone(u.rawPhone || u.professionalReq?.phone || '')
-    setCustomerCpf(u.rawCpf || u.professionalReq?.cnpj || '')
+    setCustomerPhone(u.rawPhone || u.phone || u.professionalReq?.phone || '')
+    setCustomerCpf(u.rawCpf || u.cpf || u.professionalReq?.cnpj || '')
     if (u.rawAddress) {
       setCustomerAddress(u.rawAddress)
     } else {
@@ -334,9 +338,11 @@ export default function VendasPage() {
   const handleClearCustomer = () => {
     setSelectedCustomer(null)
     setCustomerName('')
+    setCustomerEmail('')
     setCustomerCpf('')
     setCustomerPhone('')
     setCustomerAddress('')
+    setSaveCustomer(true)
     setDiscountNotice(null)
     recalculateCartForCustomer(null)
   }
@@ -423,11 +429,16 @@ export default function VendasPage() {
 
   const handleSell = async () => {
     if (!selectedCustomer && !customerName.trim()) {
-      setError('Informe ou selecione o cliente da venda')
+      const msg = customerSearch.trim()
+        ? `Você digitou "${customerSearch.trim()}" na busca, mas não selecionou nem clicou em "+ Cadastrar como cliente avulso". Selecione a cliente ou clique em "+ Digitar cliente avulso".`
+        : 'Informe ou selecione o cliente da venda'
+      setError(msg)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
     if (cart.length === 0) {
       setError('Adicione pelo menos um produto ao carrinho')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
 
@@ -441,9 +452,11 @@ export default function VendasPage() {
         body: JSON.stringify({
           customerId: (selectedCustomer && !selectedCustomer.isPastOrderCustomer && !selectedCustomer.id.startsWith('order-client-')) ? selectedCustomer.id : null,
           customerName: selectedCustomer ? selectedCustomer.name : customerName.trim(),
+          customerEmail: selectedCustomer ? selectedCustomer.email : (customerEmail.trim() || null),
           customerCpf: customerCpf.trim() || null,
           customerPhone: customerPhone.trim() || null,
           customerAddress: customerAddress.trim() || null,
+          saveCustomer: !selectedCustomer && isManualCustomer ? saveCustomer : false,
           paymentMethod,
           status,
           deliveryStatus,
@@ -669,9 +682,22 @@ export default function VendasPage() {
                     </div>
                   </div>
                   <div>
+                    <label style={lbl}>E-mail (Opcional)</label>
+                    <input type="email" style={s} placeholder="cliente@email.com" value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} />
+                  </div>
+                  <div>
                     <label style={lbl}>Endereço</label>
                     <input style={s} placeholder="Rua, número, complemento, bairro, cidade" value={customerAddress} onChange={e => setCustomerAddress(e.target.value)} />
                   </div>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: 'var(--navy)', cursor: 'pointer', paddingTop: '0.25rem' }}>
+                    <input
+                      type="checkbox"
+                      checked={saveCustomer}
+                      onChange={e => setSaveCustomer(e.target.checked)}
+                      style={{ width: '16px', height: '16px', accentColor: 'var(--navy)', cursor: 'pointer' }}
+                    />
+                    <span><strong>Salvar cliente no cadastro do sistema</strong> (aparecerá na aba Usuários e em vendas futuras)</span>
+                  </label>
                 </div>
               ) : (
                 /* Busca de Cliente Cadastrado & Clientes Anteriores */
@@ -1057,6 +1083,11 @@ export default function VendasPage() {
 
               {/* Total & Submit */}
               <div style={{ borderTop: '1px solid var(--border)', padding: '1rem 1.375rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', background: '#faf8f5' }}>
+                {error && (
+                  <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '0.6rem 0.75rem', fontSize: '0.76rem', color: '#dc2626', lineHeight: 1.4 }}>
+                    {error}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Total da Venda</span>
                   <span style={{ fontFamily: 'var(--font-cormorant), serif', fontSize: '1.4rem', fontWeight: 600, color: 'var(--navy)' }}>

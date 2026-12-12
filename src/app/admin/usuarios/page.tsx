@@ -13,7 +13,7 @@ const roleConfig: Record<string, { label: string; bg: string; color: string }> =
 }
 
 type User = {
-  id: string; name: string; email: string; role: string; createdAt: string
+  id: string; name: string; email: string; phone?: string | null; cpf?: string | null; role: string; createdAt: string
   discountTable: { id: string; name: string; percentage: number } | null
   professionalReq: { salonName: string; city: string; phone: string; instagram?: string; cnpj?: string | null; salonAddress?: string | null } | null
   addresses?: {
@@ -168,8 +168,8 @@ export default function AdminUsuariosPage() {
       const nameMatch = (u.name || '').toLowerCase().includes(q)
       const emailMatch = (u.email || '').toLowerCase().includes(q)
       const salonMatch = (u.professionalReq?.salonName || '').toLowerCase().includes(q)
-      const phoneMatch = (u.professionalReq?.phone || '').includes(q)
-      const cnpjMatch = (u.professionalReq?.cnpj || '').includes(q)
+      const phoneMatch = (u.phone || u.professionalReq?.phone || '').includes(q)
+      const cnpjMatch = (u.cpf || u.professionalReq?.cnpj || '').includes(q)
       return nameMatch || emailMatch || salonMatch || phoneMatch || cnpjMatch
     })
   }, [users, search, roleFilter])
@@ -561,6 +561,12 @@ export default function AdminUsuariosPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', background: 'var(--cream)', padding: '1rem', borderRadius: '12px' }}>
                   <p style={{ fontSize: '0.84rem', color: 'var(--navy)', margin: 0 }}><strong>Nome:</strong> {selectedUserForDetails.name}</p>
                   <p style={{ fontSize: '0.84rem', color: 'var(--navy)', margin: 0 }}><strong>E-mail:</strong> {selectedUserForDetails.email}</p>
+                  {(selectedUserForDetails.phone || selectedUserForDetails.professionalReq?.phone) && (
+                    <p style={{ fontSize: '0.84rem', color: 'var(--navy)', margin: 0 }}><strong>Telefone:</strong> {selectedUserForDetails.phone || selectedUserForDetails.professionalReq?.phone}</p>
+                  )}
+                  {(selectedUserForDetails.cpf || selectedUserForDetails.professionalReq?.cnpj) && (
+                    <p style={{ fontSize: '0.84rem', color: 'var(--navy)', margin: 0 }}><strong>CPF / CNPJ:</strong> {selectedUserForDetails.cpf || selectedUserForDetails.professionalReq?.cnpj}</p>
+                  )}
                   <p style={{ fontSize: '0.84rem', color: 'var(--navy)', margin: 0 }}>
                     <strong>Tipo:</strong>{' '}
                     <span style={{ fontSize: '0.7rem', padding: '0.15rem 0.5rem', borderRadius: '99px', background: roleConfig[selectedUserForDetails.role]?.bg || 'var(--cream-dark)', color: roleConfig[selectedUserForDetails.role]?.color || 'var(--navy)', fontWeight: 600, marginLeft: '0.25rem' }}>

@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "src/app/admin/page.tsx": {
-    "mtime": 1779917460.123187,
-    "ast_hash": "177834dd23bddc51ca144c469c4a9509",
+    "mtime": 1797112033.0125856,
+    "ast_hash": "f901415899d667c9249bfacf411258f2",
     "semantic_hash": ""
   },
   "src/app/admin/pedidos/page.tsx": {
@@ -150,13 +150,13 @@
     "semantic_hash": ""
   },
   "src/app/admin/usuarios/page.tsx": {
-    "mtime": 1791850973.94147,
-    "ast_hash": "6ac885648a83e10d088137e92f63d0fe",
+    "mtime": 1797112033.0402646,
+    "ast_hash": "ab19ed204ca9ed77d8fd3b08aa7cea68",
     "semantic_hash": ""
   },
   "src/app/admin/vendas/page.tsx": {
-    "mtime": 1797111707.3508117,
-    "ast_hash": "a8ebb054e3bdf4e5a88ac8fd965bb291",
+    "mtime": 1797112013.1770537,
+    "ast_hash": "df17b55c791301458cac62d61ff2fc17",
     "semantic_hash": ""
   },
   "src/app/api/addresses/[id]/route.ts": {
@@ -220,13 +220,13 @@
     "semantic_hash": ""
   },
   "src/app/api/admin/sales/route.ts": {
-    "mtime": 1791986800.3692148,
-    "ast_hash": "2a683a1d77be14bb5aa4b2156f2d6af7",
+    "mtime": 1797111995.0137606,
+    "ast_hash": "4a69e1a376c368e6e1245182ca145770",
     "semantic_hash": ""
   },
   "src/app/api/admin/users-list/route.ts": {
-    "mtime": 1797111707.3221004,
-    "ast_hash": "448604f84494046fc0304318a3edfb00",
+    "mtime": 1797112033.0301082,
+    "ast_hash": "a0be21912148e1fb92b8a6cf33edf0a3",
     "semantic_hash": ""
   },
   "src/app/api/admin/users/route.ts": {
@@ -240,8 +240,8 @@
     "semantic_hash": ""
   },
   "src/app/api/auth/register/route.ts": {
-    "mtime": 1781808612.0963306,
-    "ast_hash": "4a9b3973234c016013eb76ad18086396",
+    "mtime": 1797111966.6376998,
+    "ast_hash": "0194db8188c19caff77e876dfb7542bd",
     "semantic_hash": ""
   },
   "src/app/api/checkout/mp-webhook/route.ts": {
@@ -495,8 +495,8 @@
     "semantic_hash": ""
   },
   "src/lib/auth.ts": {
-    "mtime": 1789002378.1381297,
-    "ast_hash": "e4b34729ecd9fce8552d69e823f5b46d",
+    "mtime": 1797111966.644437,
+    "ast_hash": "960044957263c49110ff963604ba46d5",
     "semantic_hash": ""
   },
   "src/lib/bling.ts": {
@@ -530,8 +530,8 @@
     "semantic_hash": ""
   },
   "src/proxy.ts": {
-    "mtime": 1778863624.0,
-    "ast_hash": "b4f162988116ad77da5d241a3b2ad8f8",
+    "mtime": 1797111995.020738,
+    "ast_hash": "a1765ecc97a27d2ac0f49e4e1f727974",
     "semantic_hash": ""
   },
   "src/store/cartStore.ts": {
@@ -710,8 +710,8 @@
     "semantic_hash": ""
   },
   "src/components/admin/AdminPedidosManager.tsx": {
-    "mtime": 1791987078.0817847,
-    "ast_hash": "b34c4112c2ab1caa36349764f867a8a1",
+    "mtime": 1797112033.0218866,
+    "ast_hash": "4a9c78a856991f1bab1dc6d4b8c26d7a",
     "semantic_hash": ""
   },
   "src/components/admin/EditOrderModal.tsx": {
