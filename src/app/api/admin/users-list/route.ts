@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
   })
 
   // 2. Buscar clientes de pedidos/vendas anteriores para facilitar re-seleção
-  const shouldIncludeOrderCustomers = !roleParam || roleParam === 'ALL' || roleParam === 'CLIENTE'
+  const shouldIncludeOrderCustomers = searchParams.get('withOrders') === '1' && (!roleParam || roleParam === 'ALL' || roleParam === 'CLIENTE')
   let orderCustomers: any[] = []
 
   if (shouldIncludeOrderCustomers) {

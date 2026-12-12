@@ -1,16 +1,16 @@
-# Graph Report - Makse-main  (2026-10-14)
+# Graph Report - Makse-main  (2026-12-12)
 
 ## Corpus Check
-- 132 files · ~618,000 words
+- 132 files · ~618,124 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 549 nodes · 689 edges · 65 communities (46 shown, 19 thin omitted)
+- 545 nodes · 685 edges · 63 communities (44 shown, 19 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8fc67f3c`
+- Built from commit: `05b3085e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,15 +28,12 @@
 - prisma.ts
 - CatalogoClient.tsx
 - route.ts
-- hero-slides.ts
 - layout.tsx
-- page.tsx
 - page.tsx
 - route.ts
 - Makse Pro
 - route.ts
 - check_weights.js
-- page.tsx
 - page.tsx
 - bling.ts
 - route.ts
@@ -49,7 +46,6 @@
 - check_remote_user.js
 - page.tsx
 - route.ts
-- page.tsx
 - route.ts
 - page.tsx
 - page.tsx
@@ -65,10 +61,9 @@
 - next.config.ts
 - postcss.config.mjs
 - check_hash.js
+- route.ts
 - { GET, POST }
 - shipping.ts
-- proxy.ts
-- route.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `useCartStore` - 17 edges
@@ -97,7 +92,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (65 total, 19 thin omitted)
+## Communities (63 total, 19 thin omitted)
 
 ### Community 0 - "useCartStore"
 Cohesion: 0.07
@@ -123,10 +118,6 @@ Nodes (15): AdminHeroPage(), DEVICE_FIELDS, HeroSlide, KitFormEdit(), Props, Kit
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
-### Community 6 - "auth.ts"
-Cohesion: 0.11
-Nodes (3): { handlers, auth, signIn, signOut }, config, proxy
-
 ### Community 7 - "route.ts"
 Cohesion: 0.15
 Nodes (17): xlsx, GET(), GET(), parseBool(), parsePrice(), POST(), requireAdmin(), toSlug() (+9 more)
@@ -150,10 +141,6 @@ Nodes (4): Line, PRODUCT_TYPES, Props, Variant
 ### Community 12 - "route.ts"
 Cohesion: 0.29
 Nodes (11): POST(), requireAdmin(), DELETE(), POST(), requireAdmin(), DELETE(), PATCH(), POST() (+3 more)
-
-### Community 13 - "hero-slides.ts"
-Cohesion: 0.30
-Nodes (8): GET(), HomePage(), S, DEFAULT_SLIDES, HeroSection(), DEFAULT_HERO_SLIDES, ensureDefaultHeroSlides(), isValidImageUrl()
 
 ### Community 14 - "layout.tsx"
 Cohesion: 0.28
@@ -183,10 +170,6 @@ Nodes (5): { loadEnvConfig }, main(), parseProductWeight(), prisma, { PrismaClie
 Cohesion: 0.47
 Nodes (4): C, ParaProfissionaisPage(), sec(), ProfessionalForm()
 
-### Community 22 - "page.tsx"
-Cohesion: 0.33
-Nodes (4): CartItem, PAYMENT_METHODS, Product, UserResult
-
 ### Community 23 - "bling.ts"
 Cohesion: 0.60
 Nodes (5): blingRequest(), decrementBlingStock(), getBlingStock(), processSaleStock(), syncAllStock()
@@ -215,10 +198,6 @@ Nodes (6): POST(), sendEmail(), sendOrderConfirmationEmail(), sendPasswordResetE
 Cohesion: 0.70
 Nodes (4): DELETE(), GET(), POST(), requireAdmin()
 
-### Community 34 - "page.tsx"
-Cohesion: 0.60
-Nodes (5): DELETE(), GET(), PATCH(), POST(), requireAdmin()
-
 ### Community 35 - "route.ts"
 Cohesion: 0.83
 Nodes (3): parseNfeXml(), POST(), requireAdmin()
@@ -232,15 +211,11 @@ Cohesion: 0.83
 Nodes (3): DELETE(), PATCH(), requireAdmin()
 
 ### Community 62 - "shipping.ts"
-Cohesion: 0.16
-Nodes (9): PATCH(), requireAdmin(), GET(), POST(), requireSeller(), POST(), POST(), TODO: Chamar API do Bling para baixa no estoque (+1 more)
-
-### Community 63 - "proxy.ts"
-Cohesion: 0.67
-Nodes (3): AdminDashboard(), getStats(), statusBadge
+Cohesion: 0.05
+Nodes (27): AdminDashboard(), getStats(), statusBadge, DELETE(), GET(), PATCH(), POST(), requireAdmin() (+19 more)
 
 ## Knowledge Gaps
-- **202 isolated node(s):** `path`, `dir`, `eslintConfig`, `nextConfig`, `name` (+197 more)
+- **198 isolated node(s):** `path`, `dir`, `eslintConfig`, `nextConfig`, `name` (+193 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -249,10 +224,10 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `devDependencies`, `route.ts`?**
   _High betweenness centrality (0.058) - this node is a cross-community bridge._
-- **Why does `prisma` connect `devDependencies` to `page.tsx`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `prisma` connect `devDependencies` to `shipping.ts`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **What connects `path`, `dir`, `eslintConfig` to the rest of the system?**
-  _205 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _201 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `useCartStore` be split into smaller, more focused modules?**
   _Cohesion score 0.06659619450317125 - nodes in this community are weakly interconnected._
 - **Should `🖥️ <a id="servidor-dedicado"></a> 3. Deploy em Servidor Dedicado Node.js` be split into smaller, more focused modules?**

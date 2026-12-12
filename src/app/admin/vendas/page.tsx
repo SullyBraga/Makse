@@ -250,8 +250,8 @@ export default function VendasPage() {
     setLoadingCustomers(true)
     try {
       const url = q.trim()
-        ? `/api/admin/users-list?search=${encodeURIComponent(q.trim())}`
-        : `/api/admin/users-list?limit=60`
+        ? `/api/admin/users-list?withOrders=1&search=${encodeURIComponent(q.trim())}`
+        : `/api/admin/users-list?withOrders=1&limit=60`
       const r = await fetch(url)
       if (r.ok) {
         const data = await r.json()
@@ -470,11 +470,20 @@ export default function VendasPage() {
           fetchSales()
         }, 1500)
       } else {
-        const d = await res.json()
-        setError(d.error || 'Erro ao registrar venda')
+        let msg = 'Erro ao registrar venda'
+        if (res.status === 401 || res.status === 403) msg = 'Sua sessão expirou. Faça login novamente em outra aba e clique em Finalizar de novo (o carrinho foi mantido).'
+        else {
+          try { const d = await res.json(); msg = d.error || msg } catch { msg = `Erro ${res.status} ao registrar venda` }
+        }
+        setError(msg)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        alert('A VENDA NÃO FOI SALVA: ' + msg)
       }
     } catch (err: any) {
-      setError(err.message || 'Erro de comunicação ao registrar venda')
+      const msg = 'Falha de conexão ao registrar venda. Verifique a internet e tente novamente (o carrinho foi mantido).'
+      setError(msg)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      alert('A VENDA NÃO FOI SALVA: ' + msg)
     } finally {
       setSaving(false)
     }

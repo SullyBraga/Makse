@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma'
 import AdminPedidosManager from '@/components/admin/AdminPedidosManager'
 
+export const dynamic = 'force-dynamic'
+
 export default async function AdminPedidosPage() {
   const orders = await prisma.order.findMany({
     orderBy: { createdAt: 'desc' },

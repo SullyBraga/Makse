@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "src/app/admin/pedidos/page.tsx": {
-    "mtime": 1790884830.0188422,
-    "ast_hash": "2c99ea2d1ddc4f706b2badb360cea167",
+    "mtime": 1797111707.3799605,
+    "ast_hash": "9d3c3d1af70fc48ce33fe3d92f6c2655",
     "semantic_hash": ""
   },
   "src/app/admin/produtos/[id]/editar/page.tsx": {
@@ -155,8 +155,8 @@
     "semantic_hash": ""
   },
   "src/app/admin/vendas/page.tsx": {
-    "mtime": 1791986959.8889065,
-    "ast_hash": "18a49e02e0d200f15a32edd723b8bb62",
+    "mtime": 1797111707.3508117,
+    "ast_hash": "a8ebb054e3bdf4e5a88ac8fd965bb291",
     "semantic_hash": ""
   },
   "src/app/api/addresses/[id]/route.ts": {
@@ -225,8 +225,8 @@
     "semantic_hash": ""
   },
   "src/app/api/admin/users-list/route.ts": {
-    "mtime": 1791986784.669834,
-    "ast_hash": "b0ba1167e1cb178dae09e9857ef95749",
+    "mtime": 1797111707.3221004,
+    "ast_hash": "448604f84494046fc0304318a3edfb00",
     "semantic_hash": ""
   },
   "src/app/api/admin/users/route.ts": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "src/app/vendas/page.tsx": {
-    "mtime": 1782445221.455679,
-    "ast_hash": "24b6e884c303d7849e570552b3a8d248",
+    "mtime": 1797111716.1244261,
+    "ast_hash": "ae7356214865d95486790544f0722801",
     "semantic_hash": ""
   },
   "src/components/ScrollReveal.tsx": {
@@ -727,6 +727,11 @@
   "src/components/admin/PrintActions.tsx": {
     "mtime": 1791986980.7542253,
     "ast_hash": "61e6e4a625c18deefd021e65d4b51875",
+    "semantic_hash": ""
+  },
+  "src/app/vendas/page.legacy.txt": {
+    "mtime": 1782445221.455679,
+    "ast_hash": "24b6e884c303d7849e570552b3a8d248",
     "semantic_hash": ""
   }
 }
